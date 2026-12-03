@@ -43,6 +43,7 @@ Below lists the formulae installable via this tap:
 | [kotomori](https://github.com/terror/kotomori)   | 0.4.1   | Coding agent focused on performance and simplicity      |
 | [ocs](https://github.com/terror/ocs)             | 0.2.0   | Session picker for opencode                             |
 | [present](https://github.com/terror/present)     | 0.2.3   | Interpolate shell command output directly into markdown |
+| [pulse](https://github.com/terror/pulse)         | 0.1.0   | Terminal audio spectrum visualizer                      |
 | [pyproject](https://github.com/terror/pyproject) | 0.2.1   | Linter and language server for pyproject.toml files     |
 | [skeleton](https://github.com/terror/skeleton)   | 0.2.4   | Project scaffolding utility                             |
 | [spymux](https://github.com/terror/spymux)       | 0.1.3   | Centralized view for all of your tmux panes             |
