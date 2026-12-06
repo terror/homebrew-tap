@@ -2,39 +2,48 @@ name: CI
 
 on:
   pull_request:
-  push:
-    branches: [master]
   schedule:
     - cron: "0 12 * * 1"
+  workflow_dispatch:
 
 jobs:
+  formulae:
+    runs-on: ubuntu-latest
+
+    outputs:
+      formulae: ${{ steps.formulae.outputs.formulae }}
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - id: formulae
+        run: |
+          if [[ $GITHUB_EVENT_NAME == pull_request ]]; then
+            files=$(git -C Formula diff --name-only --relative --diff-filter=d HEAD^)
+          else
+            files=$(ls Formula)
+          fi
+
+          formulae=$(printf '%s' "$files" | jq -Rnc '[inputs | rtrimstr(".rb")]')
+
+          echo "formulae=$formulae" >> "$GITHUB_OUTPUT"
+
   homebrew:
+    needs: formulae
+    if: needs.formulae.outputs.formulae != '[]'
     runs-on: macos-latest
 
     strategy:
       matrix:
-        formula: [axil, edmv, honu, just-lsp, kotomori, ocs, present, pulse, pyproject, skeleton, spymux, strew, swab, unclutter, val, vim-profiler, wt]
+        formula: ${{ fromJSON(needs.formulae.outputs.formulae) }}
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: Homebrew/actions/setup-homebrew@main
 
-      - name: Update Homebrew
-        run: brew update
+      - run: brew audit --strict --online terror/tap/${{ matrix.formula }}
 
-      - name: Prepare tap workspace
-        run: |
-          set -euo pipefail
-          brew trust terror/tap
-          brew tap terror/tap >/dev/null
-          tap_dir="$(brew --repo)/Library/Taps/terror/homebrew-tap"
-          mkdir -p "$tap_dir/Formula"
-          rsync -a Formula/ "$tap_dir/Formula/"
+      - run: brew install --build-from-source terror/tap/${{ matrix.formula }}
 
-      - name: Audit formula
-        run: brew audit --strict --online terror/tap/${{ matrix.formula }}
-
-      - name: Build from source
-        run: brew install --build-from-source terror/tap/${{ matrix.formula }}
-
-      - name: Run test block
-        run: brew test terror/tap/${{ matrix.formula }}
+      - run: brew test terror/tap/${{ matrix.formula }}
