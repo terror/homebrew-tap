@@ -20,7 +20,7 @@ jobs:
 
       - id: formulae
         run: |
-          if [[ $GITHUB_EVENT_NAME == pull_request ]] && git diff --quiet HEAD^ -- .github; then
+          if [[ $GITHUB_EVENT_NAME == pull_request ]]; then
             files=$(git -C Formula diff --name-only --relative --diff-filter=d HEAD^)
           else
             files=$(ls Formula)
