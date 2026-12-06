@@ -13,7 +13,7 @@ jobs:
 
     strategy:
       matrix:
-        formula: [axil, edmv, honu, just-lsp, kotomori, ocs, present, pulse, pyproject, skeleton, spymux, strew, swab, unclutter, val, wt]
+        formula: [axil, edmv, honu, just-lsp, kotomori, ocs, present, pulse, pyproject, skeleton, spymux, strew, swab, unclutter, val, vim-profiler, wt]
 
     steps:
       - uses: actions/checkout@v4
