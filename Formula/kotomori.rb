@@ -1,8 +1,8 @@
 class Kotomori < Formula
   desc "Coding agent focused on performance and simplicity"
   homepage "https://github.com/terror/kotomori"
-  url "https://github.com/terror/kotomori/archive/refs/tags/0.4.1.tar.gz"
-  sha256 "6fb5dcea627bef05bba48f0b99b3f3a3a222dc0f2806e37c726874d3a6f0fb21"
+  url "https://github.com/terror/kotomori/archive/refs/tags/0.4.2.tar.gz"
+  sha256 "55a209c8761267a255de474a29db87fbb2ccbd49dcb68781dc03157492314d23"
   license "CC0-1.0"
   head "https://github.com/terror/kotomori.git", branch: "master"
 
