@@ -12,6 +12,21 @@ class Honu < Formula
     system "cargo", "install", *std_cargo_args(path: ".")
   end
 
+  def caveats
+    <<~EOS
+      To enable shell integration, add the following to your shell configuration:
+
+        # ~/.bashrc
+        eval "$(honu init bash)"
+
+        # ~/.zshrc
+        eval "$(honu init zsh)"
+
+        # ~/.config/fish/config.fish
+        honu init fish | source
+    EOS
+  end
+
   test do
     assert_match version.to_s, shell_output("#{bin}/honu --version")
   end
