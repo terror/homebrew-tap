@@ -12,6 +12,18 @@ class Ocs < Formula
     system "cargo", "install", *std_cargo_args(path: ".")
   end
 
+  def caveats
+    <<~EOS
+      To enable shell integration, add the following to your shell configuration:
+
+        # ~/.bashrc
+        eval "$(ocs init bash)"
+
+        # ~/.zshrc
+        eval "$(ocs init zsh)"
+    EOS
+  end
+
   test do
     assert_match version.to_s, shell_output("#{bin}/ocs --version")
   end

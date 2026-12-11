@@ -12,6 +12,15 @@ class Wt < Formula
     system "cargo", "install", *std_cargo_args(path: ".")
   end
 
+  def caveats
+    <<~EOS
+      To enable shell integration, add the following to your shell configuration:
+
+        # ~/.zshrc
+        eval "$(wt init zsh)"
+    EOS
+  end
+
   test do
     assert_match version.to_s, shell_output("#{bin}/wt --version")
   end
