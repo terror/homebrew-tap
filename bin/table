@@ -4,7 +4,7 @@
 require "pathname"
 
 ROOT = Pathname.new(__dir__).parent
-FORMULA_DIR = ROOT.join("Formula")
+PACKAGE_DIRS = %w[Casks Formula].map { |dir| ROOT.join(dir) }.freeze
 TARBALL_EXTENSIONS = %w[.tar.gz .tgz .zip .tar.bz2 .tar.xz].freeze
 
 def extract_value(lines, key)
@@ -53,9 +53,9 @@ def format_row(cells, widths)
   cells.zip(widths).map { |cell, width| cell.ljust(width) }.join(" | ")
 end
 
-formula_paths = Dir.glob(FORMULA_DIR.join("*.rb")).sort
+package_paths = PACKAGE_DIRS.flat_map { |dir| Dir.glob(dir.join("*.rb")) }.sort_by { |path| File.basename(path) }
 
-rows = formula_paths.map do |path|
+rows = package_paths.map do |path|
   lines = File.readlines(path, chomp: true)
   name = File.basename(path, ".rb")
 
