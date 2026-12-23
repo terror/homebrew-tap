@@ -42,6 +42,7 @@ Below lists the formulae installable via this tap:
 | [just-lsp](https://github.com/terror/just-lsp)         | 0.13.1  | Language server for just                                |
 | [kotomori](https://github.com/terror/kotomori)         | 0.4.2   | Coding agent focused on performance and simplicity      |
 | [mikage](https://github.com/terror/mikage)             | 0.5.0   | Native control plane for coding agents                  |
+| [nagi](https://github.com/terror/nagi)                 | 0.1.0   | Native note taking application                          |
 | [ocs](https://github.com/terror/ocs)                   | 0.2.0   | Session picker for opencode                             |
 | [present](https://github.com/terror/present)           | 0.2.3   | Interpolate shell command output directly into markdown |
 | [pulse](https://github.com/terror/pulse)               | 0.1.0   | Terminal audio spectrum visualizer                      |
