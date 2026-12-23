@@ -1,15 +1,16 @@
 cask "lab" do
   arch arm: "aarch64", intel: "x86_64"
 
-  version "0.1.0"
-  sha256 arm:   "5a8ad6a0f1082c595d822935262f724882c5465ef0923971dd7922f4f7b93116",
-         intel: "0c9eff5bf5bb1a1cac37714793ffad3d4149054a4976bc0e02c570e3eb18f372"
+  version "0.2.0"
+  sha256 arm:   "5941793edb971ba615c59e3abcd54781bced7358b6e25c0fe2122c137298d654",
+         intel: "b89c06fff7efaed18722b449111bba2cc690d72d17f2361f844c58082c169389"
 
   url "https://github.com/terror/lab/releases/download/#{version}/lab-#{version}-#{arch}-apple-darwin.dmg"
   name "Lab"
   desc "Durable agent orchestrator"
   homepage "https://github.com/terror/lab"
 
+  auto_updates true
   depends_on macos: :ventura
 
   app "Lab.app"
@@ -27,7 +28,7 @@ cask "lab" do
 
   caveats <<~EOS
     Lab is not signed with an Apple Developer ID, so macOS blocks it the first
-    time you open it after an install or upgrade. To allow it, open Lab, then go
+    time you open it. To allow it, open Lab, then go
     to System Settings > Privacy & Security and click Open Anyway.
   EOS
 end
