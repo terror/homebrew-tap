@@ -11,6 +11,7 @@ jobs:
     runs-on: ubuntu-latest
 
     outputs:
+      casks: ${{ steps.casks.outputs.casks }}
       formulae: ${{ steps.formulae.outputs.formulae }}
 
     steps:
@@ -29,6 +30,36 @@ jobs:
           formulae=$(printf '%s' "$files" | jq -Rnc '[inputs | rtrimstr(".rb")]')
 
           echo "formulae=$formulae" >> "$GITHUB_OUTPUT"
+
+      - id: casks
+        run: |
+          if [[ $GITHUB_EVENT_NAME == pull_request ]]; then
+            files=$(git -C Casks diff --name-only --relative --diff-filter=d HEAD^)
+          else
+            files=$(ls Casks)
+          fi
+
+          casks=$(printf '%s' "$files" | jq -Rnc '[inputs | rtrimstr(".rb")]')
+
+          echo "casks=$casks" >> "$GITHUB_OUTPUT"
+
+  cask:
+    needs: formulae
+    if: needs.formulae.outputs.casks != '[]'
+    runs-on: macos-latest
+
+    strategy:
+      matrix:
+        cask: ${{ fromJSON(needs.formulae.outputs.casks) }}
+
+    steps:
+      - uses: Homebrew/actions/setup-homebrew@main
+
+      - run: brew audit --cask --strict --online terror/tap/${{ matrix.cask }}
+
+      - run: brew install --cask terror/tap/${{ matrix.cask }}
+
+      - run: brew uninstall --cask terror/tap/${{ matrix.cask }}
 
   homebrew:
     needs: formulae
