@@ -1,4 +1,4 @@
-cask "lab-app" do
+cask "lab" do
   arch arm: "aarch64", intel: "x86_64"
 
   version "0.1.0"

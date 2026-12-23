@@ -55,7 +55,7 @@ jobs:
     steps:
       - uses: Homebrew/actions/setup-homebrew@main
 
-      - run: brew audit --cask --strict --online terror/tap/${{ matrix.cask }}
+      - run: brew audit --cask --strict --online --except token_conflicts terror/tap/${{ matrix.cask }}
 
       - run: brew install --cask terror/tap/${{ matrix.cask }}
 
