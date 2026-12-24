@@ -42,7 +42,7 @@ Below lists the formulae and casks installable via this tap:
 | [ichor](https://github.com/terror/ichor)               | 0.1.0   | JavaScript engine written in Blood                      |
 | [just-lsp](https://github.com/terror/just-lsp)         | 0.13.1  | Language server for just                                |
 | [kotomori](https://github.com/terror/kotomori)         | 0.4.2   | Coding agent focused on performance and simplicity      |
-| [lab](https://github.com/terror/lab)                   | 0.4.0   | Durable agent orchestrator                              |
+| [lab](https://github.com/terror/lab)                   | 0.4.1   | Durable agent orchestrator                              |
 | [mikage](https://github.com/terror/mikage)             | 0.6.0   | Native control plane for coding agents                  |
 | [nagi](https://github.com/terror/nagi)                 | 0.3.0   | Native note taking application                          |
 | [ocs](https://github.com/terror/ocs)                   | 0.2.0   | Session picker for opencode                             |
