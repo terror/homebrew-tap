@@ -38,6 +38,7 @@ Below lists the formulae and casks installable via this tap:
 | ------------------------------------------------------ | ------- | ------------------------------------------------------- |
 | [axil](https://github.com/terror/axil)                 | 0.2.2   | TUI for tree-sitter                                     |
 | [edmv](https://github.com/terror/edmv)                 | 1.0.1   | Bulk rename files using your favorite editor            |
+| [fy](https://github.com/terror/fy)                     | 0.1.0   | Embeddable lisp for Rust                                |
 | [honu](https://github.com/terror/honu)                 | 0.1.2   | Back up and search your shell history with SQLite       |
 | [ichor](https://github.com/terror/ichor)               | 0.1.0   | JavaScript engine written in Blood                      |
 | [just-lsp](https://github.com/terror/just-lsp)         | 0.13.1  | Language server for just                                |
