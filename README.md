@@ -44,7 +44,7 @@ Below lists the formulae and casks installable via this tap:
 | [kotomori](https://github.com/terror/kotomori)         | 0.4.2   | Coding agent focused on performance and simplicity      |
 | [lab](https://github.com/terror/lab)                   | 0.4.3   | Durable agent orchestrator                              |
 | [mikage](https://github.com/terror/mikage)             | 0.7.0   | Native control plane for coding agents                  |
-| [nagi](https://github.com/terror/nagi)                 | 0.4.0   | Native note taking application                          |
+| [nagi](https://github.com/terror/nagi)                 | 0.4.1   | Native note taking application                          |
 | [ocs](https://github.com/terror/ocs)                   | 0.2.0   | Session picker for opencode                             |
 | [present](https://github.com/terror/present)           | 0.2.3   | Interpolate shell command output directly into markdown |
 | [pulse](https://github.com/terror/pulse)               | 0.1.0   | Terminal audio spectrum visualizer                      |
