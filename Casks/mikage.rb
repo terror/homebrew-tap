@@ -1,9 +1,9 @@
 cask "mikage" do
   arch arm: "aarch64", intel: "x86_64"
 
-  version "0.6.0"
-  sha256 arm:   "bf3b602d6acc38dce1c1f9f3b8da9de97892b1bde2f0ee67911f5674645be3e7",
-         intel: "f2b3d212f0dd8466b9ee38580b4d5e745b9f70a4770addc6cbf9d2fcb4dfc97e"
+  version "0.7.0"
+  sha256 arm:   "5109c8bb8ca77fbb85d8bae5cc8d25d5ce2eeed77e7fa2a0cacbf3aa2c0d312b",
+         intel: "3970ed95d8c67552229dca5bb35e445a28faa06d0ae960c552b2f192f006b3aa"
 
   url "https://github.com/terror/mikage/releases/download/#{version}/mikage-#{version}-#{arch}-apple-darwin.dmg"
   name "Mikage"
