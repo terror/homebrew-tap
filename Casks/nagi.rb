@@ -1,9 +1,9 @@
 cask "nagi" do
   arch arm: "aarch64", intel: "x86_64"
 
-  version "0.3.0"
-  sha256 arm:   "49fa82c59c9e8aa333c299ed0dc68f4a9e2846079c88453ef7dc825212377250",
-         intel: "0c632e9d766f3cd1b3a4ac87863ce93d7994b5be6de1bcbf56952897ed733b4f"
+  version "0.3.1"
+  sha256 arm:   "709d89f9e4439de7146b2fe0628d91422777b027b30b754ba8172dc7e64b63cc",
+         intel: "e16dc676f328831add7bbd1e020cc905889f9d5083088b10b66c673b759b28bc"
 
   url "https://github.com/terror/nagi/releases/download/#{version}/nagi-#{version}-#{arch}-apple-darwin.dmg"
   name "Nagi"
