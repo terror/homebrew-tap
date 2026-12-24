@@ -1,9 +1,9 @@
 cask "lab" do
   arch arm: "aarch64", intel: "x86_64"
 
-  version "0.4.1"
-  sha256 arm:   "ab8a50c5717a8685d77fbfa09ffd5f8abdd7870c324ce4d323329b6a3fd7a52c",
-         intel: "d67cc46fe5284038fe8a135f9f60d61e4f9af041343e28d7587726556b81b930"
+  version "0.4.2"
+  sha256 arm:   "2850790eac615a13c6c7b96d79ff70ff06e7c43dfa681f05bac507206a816408",
+         intel: "36d48c1f7fefd2a0196b1008e39ea5e244bccdec2b0ca428485f39b0428c7740"
 
   url "https://github.com/terror/lab/releases/download/#{version}/lab-#{version}-#{arch}-apple-darwin.dmg"
   name "Lab"
