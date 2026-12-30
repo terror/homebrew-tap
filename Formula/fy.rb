@@ -1,8 +1,8 @@
 class Fy < Formula
   desc "Embeddable lisp for Rust"
   homepage "https://github.com/terror/fy"
-  url "https://github.com/terror/fy/archive/refs/tags/0.4.0.tar.gz"
-  sha256 "ac487368ff70dcbcacc6913bc1dc72dcaba7e6934916b746d658a3f2790f1e20"
+  url "https://github.com/terror/fy/archive/refs/tags/0.5.0.tar.gz"
+  sha256 "d9a09442ddadc64e880e890cae15977f037f92908a4c10db547732ddd7d9200c"
   license "CC0-1.0"
   head "https://github.com/terror/fy.git", branch: "master"
 
